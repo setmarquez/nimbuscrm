@@ -14,19 +14,40 @@ import { Contacts } from '@/pages/Contacts'
 import { Partners } from '@/pages/Partners'
 import { PartnerDetail } from '@/pages/PartnerDetail'
 import { Tasks } from '@/pages/Tasks'
+import { Login } from '@/pages/Login'
+import { WorkspaceOnboarding } from '@/pages/WorkspaceOnboarding'
 import { SettingsModal } from '@/components/settings/SettingsModal'
 import { useAccountStore } from '@/store/accountStore'
+import { useWorkspaceStore } from '@/store/workspaceStore'
 
 export default function App() {
   const [collapsed, setCollapsed] = useState(true)
   const [mobileOpen, setMobileOpen] = useState(false)
   const theme = useAccountStore(s => s.settings.theme)
+  const { status, init } = useWorkspaceStore()
+
+  useEffect(() => {
+    init()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark')
   }, [theme])
 
   const menuClick = () => setMobileOpen(o => !o)
+
+  if (status === 'loading') {
+    return <div className="flex items-center justify-center h-screen bg-nimbus-page dark:bg-nimbus-page-dark" />
+  }
+
+  if (status === 'signed-out') {
+    return <Login />
+  }
+
+  if (status === 'no-workspace') {
+    return <WorkspaceOnboarding />
+  }
 
   return (
     <div className="flex h-screen bg-gray-50 dark:bg-gray-950 overflow-hidden">

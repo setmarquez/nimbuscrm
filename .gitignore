@@ -4,6 +4,8 @@ dist
 Sales Manager App UI.jpg
 dist-ssr
 *.local
+.env
+.env.local
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
