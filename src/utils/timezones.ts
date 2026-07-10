@@ -1,0 +1,16 @@
+export const TIMEZONES = [
+  '(GMT-10:00) Hawaii',
+  '(GMT-09:00) Alaska',
+  '(GMT-08:00) Pacific',
+  '(GMT-07:00) Mountain',
+  '(GMT-06:00) Central',
+  '(GMT-05:00) Eastern',
+  '(GMT-04:00) Atlantic',
+  '(GMT+00:00) UTC',
+  '(GMT+00:00) London',
+  '(GMT+01:00) Paris',
+  '(GMT+05:30) Mumbai',
+  '(GMT+08:00) Singapore',
+  '(GMT+09:00) Tokyo',
+  '(GMT+10:00) Sydney',
+]

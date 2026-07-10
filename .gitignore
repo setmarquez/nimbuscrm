@@ -1,0 +1,14 @@
+node_modules
+dist
+.claude
+Sales Manager App UI.jpg
+dist-ssr
+*.local
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

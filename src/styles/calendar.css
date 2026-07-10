@@ -1,0 +1,107 @@
+.fc {
+  --fc-border-color: #eceef1;
+  --fc-today-bg-color: #fff1ea;
+  --fc-now-indicator-color: #e0433f;
+  --fc-page-bg-color: transparent;
+  --fc-neutral-bg-color: #fafbfc;
+  font-family: inherit;
+}
+
+.dark .fc {
+  --fc-border-color: #262c38;
+  --fc-today-bg-color: rgba(255, 90, 31, 0.2);
+  --fc-now-indicator-color: #e0433f;
+  --fc-neutral-bg-color: #1c212b;
+}
+
+.fc .fc-toolbar {
+  display: none;
+}
+
+.fc .fc-daygrid-day-number,
+.fc .fc-timegrid-slot-label-cushion {
+  color: #6b7280;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 4px;
+}
+
+.dark .fc .fc-daygrid-day-number,
+.dark .fc .fc-timegrid-slot-label-cushion {
+  color: #9ca3af;
+}
+
+.fc .fc-col-header-cell-cushion {
+  color: #6b7280;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 8px 4px;
+}
+
+.dark .fc .fc-col-header-cell-cushion {
+  color: #9ca3af;
+}
+
+.fc .fc-event {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.fc .fc-daygrid-event-dot {
+  display: none;
+}
+
+.fc .fc-daygrid-day-frame,
+.fc .fc-timegrid-col-frame {
+  background: transparent;
+}
+
+.dark .fc-scrollgrid,
+.dark .fc-theme-standard td,
+.dark .fc-theme-standard th {
+  border-color: var(--fc-border-color);
+}
+
+/* Ensure header/day columns and time-grid rows stay pixel-aligned */
+.fc .fc-scrollgrid,
+.fc .fc-scrollgrid table {
+  border-collapse: separate;
+}
+.fc .fc-scrollgrid-section > * {
+  border-left: 0;
+}
+
+/* Now-indicator: red line spanning the day columns */
+.fc .fc-timegrid-now-indicator-line {
+  border-color: var(--fc-now-indicator-color) !important;
+  border-width: 1.5px 0 0 0;
+  z-index: 5;
+}
+.fc .fc-timegrid-now-indicator-line::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: -3.5px;
+  height: 7px;
+  width: 7px;
+  border-radius: 999px;
+  background: var(--fc-now-indicator-color);
+}
+
+/* Now-indicator: red time-label pill replacing the default triangle marker */
+.fc .fc-timegrid-now-indicator-arrow {
+  border: none !important;
+  background: var(--fc-now-indicator-color);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  margin-left: 2px;
+}

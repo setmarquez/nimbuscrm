@@ -1,0 +1,57 @@
+import type { Config } from 'tailwindcss'
+
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          50:  '#f0f4ff',
+          100: '#e0eaff',
+          200: '#c7d7fe',
+          300: '#a5bcfd',
+          400: '#8197fa',
+          500: '#6272f5',
+          600: '#4d55ea',
+          700: '#3e42cf',
+          800: '#3338a6',
+          900: '#2d3283',
+          950: '#1c1f4c',
+        },
+        nimbus: {
+          accent: '#ff5a1f',
+          'accent-light': '#ffb088',
+          success: '#3aae6a',
+          danger: '#c9503a',
+          amber: '#e0a021',
+          page: '#f7f8fa',
+          'page-dark': '#0f1218',
+          surface: '#ffffff',
+          'surface-dark': '#171b23',
+          border: '#eceef1',
+          'border-dark': '#262c38',
+          header: '#fafbfc',
+          'header-dark': '#1c212b',
+          track: '#eef1f5',
+          'track-dark': '#232a37',
+          primary: '#1a1d24',
+          'primary-dark': '#e9ecf3',
+          secondary: '#5b626d',
+          'secondary-dark': '#aab3c4',
+          muted: '#9aa0aa',
+          'muted-dark': '#737d90',
+          icon: '#b6bcc6',
+          'icon-dark': '#454e60',
+          navactive: '#fff1ea',
+          'navactive-dark': 'rgba(255,90,31,.20)',
+        },
+      },
+      fontFamily: {
+        sans: ['"Geist Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
+      },
+    },
+  },
+  plugins: [],
+} satisfies Config
