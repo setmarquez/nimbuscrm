@@ -55,7 +55,7 @@ export function ImportCustomersModal({ open, onClose }: { open: boolean; onClose
       {step === 'upload' && (
         <div className="space-y-4">
           <p className="text-sm text-nimbus-secondary dark:text-nimbus-secondary-dark">
-            Upload a CSV or Excel file with columns like Company, Contact, Email, Phone, Address, Tags. Only "Company" is required.
+            Upload a CSV or Excel file with columns like Company, Contact, Email, Phone, Address, Country, Region, Industry, Size, Website, Systems Used, Health, Tags. Only "Company" is required.
           </p>
           <label className="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-nimbus-border dark:border-nimbus-border-dark p-10 cursor-pointer hover:border-nimbus-accent transition-colors">
             <Upload className="h-8 w-8 text-nimbus-icon dark:text-nimbus-icon-dark" />
@@ -96,7 +96,7 @@ export function ImportCustomersModal({ open, onClose }: { open: boolean; onClose
               <table className="w-full text-sm">
                 <thead className="bg-nimbus-header dark:bg-nimbus-header-dark border-b border-nimbus-border dark:border-nimbus-border-dark sticky top-0">
                   <tr>
-                    {['Company', 'Contact', 'Email', 'Phone', 'Tags'].map(h => (
+                    {['Company', 'Contact', 'Email', 'Phone', 'Country', 'Region', 'Industry', 'Size', 'Website', 'Systems Used', 'Health', 'Tags'].map(h => (
                       <th key={h} className="px-3 py-2 text-left font-mono font-medium text-nimbus-muted dark:text-nimbus-muted-dark text-[11px] uppercase tracking-wider">{h}</th>
                     ))}
                   </tr>
@@ -108,11 +108,18 @@ export function ImportCustomersModal({ open, onClose }: { open: boolean; onClose
                       <td className="px-3 py-2 text-nimbus-secondary dark:text-nimbus-secondary-dark">{row.name || '—'}</td>
                       <td className="px-3 py-2 text-nimbus-muted dark:text-nimbus-muted-dark">{row.email || '—'}</td>
                       <td className="px-3 py-2 text-nimbus-muted dark:text-nimbus-muted-dark">{row.phone || '—'}</td>
+                      <td className="px-3 py-2 text-nimbus-muted dark:text-nimbus-muted-dark">{row.country || '—'}</td>
+                      <td className="px-3 py-2 text-nimbus-muted dark:text-nimbus-muted-dark">{row.region || '—'}</td>
+                      <td className="px-3 py-2 text-nimbus-muted dark:text-nimbus-muted-dark">{row.industry || '—'}</td>
+                      <td className="px-3 py-2 text-nimbus-muted dark:text-nimbus-muted-dark">{row.size ?? '—'}</td>
+                      <td className="px-3 py-2 text-nimbus-muted dark:text-nimbus-muted-dark">{row.website || '—'}</td>
+                      <td className="px-3 py-2 text-nimbus-muted dark:text-nimbus-muted-dark">{row.systemsUsed || '—'}</td>
+                      <td className="px-3 py-2 text-nimbus-muted dark:text-nimbus-muted-dark">{row.health || '—'}</td>
                       <td className="px-3 py-2 text-nimbus-muted dark:text-nimbus-muted-dark">{row.tags.join(', ') || '—'}</td>
                     </tr>
                   ))}
                   {valid.length === 0 && (
-                    <tr><td colSpan={5} className="px-3 py-8 text-center text-nimbus-muted dark:text-nimbus-muted-dark">No valid rows found</td></tr>
+                    <tr><td colSpan={12} className="px-3 py-8 text-center text-nimbus-muted dark:text-nimbus-muted-dark">No valid rows found</td></tr>
                   )}
                 </tbody>
               </table>

@@ -1,6 +1,7 @@
 import Papa from 'papaparse'
 import * as XLSX from 'xlsx'
-import type { Customer } from '@/types'
+import type { Customer, ContinentRegion, CustomerHealth } from '@/types'
+import { CONTINENT_REGIONS, CUSTOMER_HEALTHS } from '@/types'
 
 export type RawImportRow = Record<string, string>
 
@@ -11,6 +12,13 @@ const HEADER_ALIASES: Record<string, keyof RawImportRow> = {
   phone: 'phone', 'phone number': 'phone',
   address: 'address',
   tags: 'tags',
+  country: 'country',
+  region: 'region', continent: 'region',
+  industry: 'industry',
+  size: 'size', 'company size': 'size', 'employee count': 'size', employees: 'size',
+  website: 'website', url: 'website',
+  'systems used': 'systemsUsed', 'systems_used': 'systemsUsed', systemsused: 'systemsUsed', systems: 'systemsUsed',
+  health: 'health', status: 'health',
 }
 
 function normalizeHeader(header: string): string {
@@ -73,12 +81,23 @@ export function mapRowsToCustomers(rows: RawImportRow[]): { valid: ImportCustome
       invalid.push({ row: i + 1, reason: 'Missing company name — skipped' })
       return
     }
+    const region = CONTINENT_REGIONS.find(r => r.toLowerCase() === row.region?.trim().toLowerCase()) as ContinentRegion | undefined
+    const health = CUSTOMER_HEALTHS.find(h => h.toLowerCase() === row.health?.trim().toLowerCase().replace(/\s+/g, '_')) as CustomerHealth | undefined
+    const size = row.size ? Number(row.size.replace(/[^0-9.]/g, '')) : undefined
+
     valid.push({
       company,
       name: row.contact ?? '',
       email: row.email ?? '',
       phone: row.phone ?? '',
       address: row.address ?? '',
+      country: row.country || undefined,
+      region,
+      industry: row.industry || undefined,
+      size: size && !isNaN(size) ? size : undefined,
+      website: row.website || undefined,
+      systemsUsed: row.systemsUsed || undefined,
+      health,
       tags: row.tags ? row.tags.split(',').map(t => t.trim()).filter(Boolean) : [],
     })
   })
