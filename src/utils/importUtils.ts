@@ -104,3 +104,31 @@ export function mapRowsToCustomers(rows: RawImportRow[]): { valid: ImportCustome
 
   return { valid, invalid }
 }
+
+// Duplicate detection is a simple case-insensitive company-name match — good
+// enough for a "did I already add this account" check without needing a
+// fuzzy-matching library.
+export function findDuplicate(row: ImportCustomerRow, existing: Customer[]): Customer | undefined {
+  const target = row.company.trim().toLowerCase()
+  return existing.find(c => c.company.trim().toLowerCase() === target)
+}
+
+// Fills only the fields that are blank on the existing record; never
+// overwrites data the user already has. Tags are unioned instead of replaced.
+export function mergeCustomerFields(existing: Customer, incoming: ImportCustomerRow): Partial<Customer> {
+  const patch: Partial<Customer> = {}
+  const fillable: (keyof ImportCustomerRow)[] = [
+    'name', 'email', 'phone', 'address', 'country', 'region', 'industry', 'size', 'website', 'systemsUsed', 'health',
+  ]
+  for (const key of fillable) {
+    const currentValue = existing[key]
+    const incomingValue = incoming[key]
+    const isBlank = currentValue === undefined || currentValue === null || currentValue === ''
+    if (isBlank && incomingValue !== undefined && incomingValue !== '') {
+      ;(patch as Record<string, unknown>)[key] = incomingValue
+    }
+  }
+  const mergedTags = Array.from(new Set([...existing.tags, ...incoming.tags]))
+  if (mergedTags.length !== existing.tags.length) patch.tags = mergedTags
+  return patch
+}
